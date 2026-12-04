@@ -12,7 +12,7 @@ service cloud.firestore {
     match /rooms/{roomId} {
       allow read: if isTeam();
       allow create, update: if isTeam()
-          && request.resource.data.status in ['free', 'cleaning', 'busy', 'unavailable'];
+          && request.resource.data.status in ['free', 'reserved', 'cleaning', 'busy', 'unavailable'];
       allow delete: if false;
     }
   }
